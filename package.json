@@ -1,0 +1,35 @@
+{
+  "name": "aspirants-planner",
+  "version": "1.0.0",
+  "description": "Aspirant's Planner for Windows",
+  "author": "Aspirant's Planner",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.miaraz.aspirantsplanner",
+    "productName": "Aspirants Planner",
+    "files": ["main.js", "app/**/*", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "portable": { "artifactName": "AspirantsPlanner-${version}-portable.exe" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "AspirantsPlanner-Setup-${version}.exe"
+    }
+  }
+}
